@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Vault</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        background: radial-gradient(circle at top, #1d4ed8, #020617 55%);
+        color: #f8fafc;
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+        margin: 0;
+      }
+
+      .button {
+        background: rgba(15, 23, 42, 0.8);
+        color: #f8fafc;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+
+      .button:hover {
+        background: rgba(30, 41, 59, 0.9);
+        transform: translateY(-1px);
+      }
+
+      form {
+        background: rgba(15, 23, 42, 0.85);
+        border-radius: 16px;
+        padding: 20px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        box-shadow: 0 20px 60px rgba(2, 6, 23, 0.55);
+        max-width: 480px;
+        margin: 0 auto 32px;
+      }
+
+      input[type="file"] {
+        width: 100%;
+        margin-bottom: 16px;
+      }
+
+      button[type="submit"] {
+        background: linear-gradient(135deg, #38bdf8, #818cf8);
+        border: none;
+        color: #0f172a;
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        width: 100%;
+      }
+
+      button[type="submit"]:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 30px rgba(129, 140, 248, 0.4);
+      }
+
+      .flash {
+        background: rgba(45, 212, 191, 0.15);
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        padding-bottom: 24px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.5);
+        transition: transform 0.2s ease;
+      }
+
+      .gallery img:hover {
+        transform: translateY(-4px);
+      }
+
+      .empty {
+        text-align: center;
+        color: rgba(226, 232, 240, 0.7);
+        font-size: 1.1rem;
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Your Photo Vault</h1>
+      <a class="button" href="{{ url_for('logout') }}">Sign out</a>
+    </header>
+
+    <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      {% for message in messages %}
+      <div class="flash">{{ message }}</div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+      <label for="file">Upload a new image</label>
+      <input type="file" name="file" id="file" accept="image/*" required />
+      <button type="submit">Upload</button>
+    </form>
+
+    <section class="gallery">
+      {% for image in image_urls %}
+      <img src="{{ image }}" alt="Uploaded photo" loading="lazy" />
+      {% endfor %}
+    </section>
+
+    {% if not image_urls %}
+    <div class="empty">No photos yet. Upload your first memory!</div>
+    {% endif %}
+  </body>
+</html>
